@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171311">
+  <meta name="description" content="إدارة طلبات AFRO PIZZA">
+  <title>AFRO PIZZA | لوحة الكاشير</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #171311;
+      --panel: #211b18;
+      --panel-light: #2a211d;
+      --text: #fff7f1;
+      --muted: #b7a69b;
+      --orange: #f47a24;
+      --red: #b82e20;
+      --border: rgba(255, 247, 241, .11);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 83% 0, rgba(184, 46, 32, .19), transparent 32rem),
+        var(--bg);
+    }
+
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+
+    .page { width: min(100% - 32px, 1080px); margin-inline: auto; padding-block: 26px 56px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand img { width: 54px; height: 54px; object-fit: contain; border-radius: 14px; }
+    .brand-name { font-size: 1rem; font-weight: 900; letter-spacing: .11em; }
+    .brand-caption { color: var(--muted); font-size: .8rem; }
+    .back-link { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .back-link:hover { color: var(--orange); }
+
+    .heading { padding-block: 38px 26px; }
+    .eyebrow { margin: 0 0 8px; color: var(--orange); font-size: .82rem; font-weight: 800; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.04em; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); line-height: 1.7; }
+
+    .layout { display: grid; grid-template-columns: minmax(280px, .72fr) minmax(0, 1.28fr); gap: 22px; align-items: start; }
+    .card { padding: clamp(20px, 4vw, 28px); border: 1px solid var(--border); border-radius: 20px; background: rgba(33, 27, 24, .94); }
+    .card h2 { margin: 0 0 19px; font-size: 1.18rem; }
+
+    label { display: block; margin-bottom: 7px; font-size: .88rem; font-weight: 700; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      outline: none;
+      color: var(--text);
+      background: #171311;
+    }
+
+    input { min-height: 48px; direction: ltr; text-align: right; }
+    textarea { min-height: 116px; resize: vertical; line-height: 1.6; }
+    input:focus, textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(244, 122, 36, .13); }
+    .field { margin-bottom: 16px; }
+
+    button {
+      min-height: 45px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 11px;
+      color: #22130c;
+      background: linear-gradient(100deg, #f47a24, #ff9a42);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    button:hover { filter: brightness(1.07); }
+    button:disabled { cursor: wait; opacity: .65; }
+    .submit-button { width: 100%; }
+    .secondary-button { min-height: 38px; padding-inline: 12px; font-size: .82rem; }
+
+    .notice { margin-top: 14px; color: var(--muted); font-size: .85rem; line-height: 1.7; }
+    .notice.visible { padding: 12px; border: 1px solid var(--border); border-radius: 11px; }
+    .notice.error { border-color: rgba(255, 110, 97, .35); color: #ffb0a7; }
+    .notice.success { border-color: rgba(90, 195, 133, .3); color: #c3f2d5; }
+
+    .orders-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+    .orders-header h2 { margin: 0; }
+    .orders-list { display: grid; gap: 12px; }
+
+    .order {
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--panel-light);
+    }
+
+    .order-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .order-number { margin: 0; font-size: 1rem; font-weight: 900; overflow-wrap: anywhere; }
+    .badge { flex: 0 0 auto; padding: 5px 9px; border-radius: 99px; color: #ffc98f; background: rgba(244, 122, 36, .12); font-size: .77rem; font-weight: 800; }
+    .badge.ready { color: #b4f0ca; background: rgba(90, 195, 133, .13); }
+    .order-items { margin: 12px 0 15px; color: #ded0c7; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .order-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .order-id { color: var(--muted); font-size: .75rem; }
+    .empty { margin: 0; padding: 24px 10px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 600px); padding-top: 18px; }
+      .brand img { width: 46px; height: 46px; }
+      .brand-caption { display: none; }
+      .layout { grid-template-columns: 1fr; }
+      .heading { padding-top: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="./index.html" aria-label="AFRO PIZZA - الصفحة الرئيسية">
+        <img src="./logo.png" alt="شعار AFRO PIZZA" onerror="this.hidden = true">
+        <span>
+          <span class="brand-name">AFRO PIZZA</span><br>
+          <span class="brand-caption">مساحة إدارة الطلبات</span>
+        </span>
+      </a>
+      <a class="back-link" href="./index.html">العودة لتتبّع الطلبات <span aria-hidden="true">←</span></a>
+    </header>
+
+    <section class="heading">
+      <p class="eyebrow">إدارة الطلبات</p>
+      <h1>لوحة الكاشير</h1>
+      <p class="subtitle">أضف طلباً جديداً وحدّث حالته حتى يعرف الزبون متى يصبح جاهزاً.</p>
+    </section>
+
+    <main class="layout">
+      <section class="card" aria-labelledby="new-order-title">
+        <h2 id="new-order-title">إضافة طلب جديد</h2>
+        <form id="new-order-form">
+          <div class="field">
+            <label for="new-order-number">رقم الطلب</label>
+            <input id="new-order-number" name="order-number" required maxlength="80" autocomplete="off" placeholder="مثال: 1042">
+          </div>
+          <div class="field">
+            <label for="order-items">تفاصيل الطلب</label>
+            <textarea id="order-items" name="items" required maxlength="2000" placeholder="مثال: بيتزا مارغريتا كبيرة، عصير برتقال"></textarea>
+          </div>
+          <button class="submit-button" id="add-button" type="submit">إضافة الطلب</button>
+        </form>
+        <div id="form-message" class="notice" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="orders-title">
+        <div class="orders-header">
+          <h2 id="orders-title">الطلبات</h2>
+          <button class="secondary-button" id="refresh-button" type="button">تحديث القائمة</button>
+        </div>
+        <div id="list-message" class="notice" role="status" aria-live="polite"></div>
+        <div id="orders-list" class="orders-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://vojdbktohvhjfocwxzap.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_eR7wwUjG-RJyvj4J10WqzQ_QtwuMwZA";
+    const TABLE_NAME = "orders";
+
+    const form = document.querySelector("#new-order-form");
+    const orderNumberInput = document.querySelector("#new-order-number");
+    const itemsInput = document.querySelector("#order-items");
+    const addButton = document.querySelector("#add-button");
+    const refreshButton = document.querySelector("#refresh-button");
+    const formMessage = document.querySelector("#form-message");
+    const listMessage = document.querySelector("#list-message");
+    const ordersList = document.querySelector("#orders-list");
+    let client;
+
+    function isConfigured() {
+      return SUPABASE_URL.startsWith("https://")
+        && !SUPABASE_URL.includes("YOUR_SUPABASE")
+        && SUPABASE_ANON_KEY.length > 20
+        && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+    }
+
+    function setMessage(element, message, type = "") {
+      element.textContent = message;
+      element.className = `notice${message ? " visible" : ""}${type ? ` ${type}` : ""}`;
+    }
+
+    function statusLabel(status) {
+      return status === "ready" ? "جاهز للاستلام" : "قيد التحضير";
+    }
+
+    function renderOrders(orders) {
+      if (orders.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "لا توجد طلبات حتى الآن.";
+        ordersList.replaceChildren(empty);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      for (const order of orders) {
+        const article = document.createElement("article");
+        article.className = "order";
+
+        const top = document.createElement("div");
+        top.className = "order-top";
+        const title = document.createElement("h3");
+        title.className = "order-number";
+        title.textContent = `طلب رقم ${order.order_number}`;
+        const badge = document.createElement("span");
+        badge.className = `badge${order.status === "ready" ? " ready" : ""}`;
+        badge.textContent = statusLabel(order.status);
+        top.append(title, badge);
+
+        const items = document.createElement("p");
+        items.className = "order-items";
+        items.textContent = order.items;
+
+        const actions = document.createElement("div");
+        actions.className = "order-actions";
+        const id = document.createElement("span");
+        id.className = "order-id";
+        id.textContent = `معرّف: ${order.id}`;
+        const toggle = document.createElement("button");
+        toggle.className = "secondary-button";
+        toggle.type = "button";
+        toggle.dataset.orderId = order.id;
+        toggle.dataset.status = order.status;
+        toggle.textContent = order.status === "ready" ? "إعادته للتحضير" : "تحديد كجاهز";
+        actions.append(id, toggle);
+
+        article.append(top, items, actions);
+        fragment.append(article);
+      }
+      ordersList.replaceChildren(fragment);
+    }
+
+    async function loadOrders() {
+      if (!client) return;
+      refreshButton.disabled = true;
+      setMessage(listMessage, "");
+      try {
+        const { data, error } = await client
+          .from(TABLE_NAME)
+          .select("id, order_number, items, status")
+          .order("id", { ascending: false });
+        if (error) throw error;
+        renderOrders(data);
+      } catch (error) {
+        console.error("Loading orders failed:", error);
+        setMessage(listMessage, "تعذّر تحميل الطلبات. تحقق من إعدادات Supabase وسياسات RLS.", "error");
+      } finally {
+        refreshButton.disabled = false;
+      }
+    }
+
+    if (!isConfigured()) {
+      setMessage(formMessage, "إعداد مطلوب: أدخل SUPABASE_URL و SUPABASE_ANON_KEY في أعلى هذا الملف.", "error");
+      setMessage(listMessage, "أضف بيانات اتصال Supabase لعرض الطلبات.", "error");
+    } else if (!window.supabase) {
+      setMessage(formMessage, "تعذّر تحميل مكتبة Supabase. تحقق من اتصال الإنترنت ثم أعد المحاولة.", "error");
+    } else {
+      client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      loadOrders();
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const orderNumber = orderNumberInput.value.trim();
+      const items = itemsInput.value.trim();
+      if (!orderNumber || !items) {
+        setMessage(formMessage, "أدخل رقم الطلب وتفاصيله.", "error");
+        return;
+      }
+      if (!client) {
+        setMessage(formMessage, "الاتصال بقاعدة البيانات غير مُعدّ بعد.", "error");
+        return;
+      }
+
+      addButton.disabled = true;
+      setMessage(formMessage, "");
+      try {
+        const { error } = await client.from(TABLE_NAME).insert({
+          order_number: orderNumber,
+          items,
+          status: "preparing"
+        });
+        if (error) throw error;
+        form.reset();
+        setMessage(formMessage, "تمت إضافة الطلب بنجاح.", "success");
+        await loadOrders();
+      } catch (error) {
+        console.error("Adding order failed:", error);
+        setMessage(formMessage, error.code === "23505"
+          ? "رقم الطلب مستخدم مسبقاً. أدخل رقماً مختلفاً."
+          : "تعذّرت إضافة الطلب. تحقق من إعدادات Supabase وسياسات RLS.", "error");
+      } finally {
+        addButton.disabled = false;
+      }
+    });
+
+    refreshButton.addEventListener("click", loadOrders);
+
+    ordersList.addEventListener("click", async (event) => {
+      const toggle = event.target.closest("button[data-order-id]");
+      if (!toggle || !client) return;
+      const nextStatus = toggle.dataset.status === "ready" ? "preparing" : "ready";
+      toggle.disabled = true;
+      setMessage(listMessage, "");
+      try {
+        const { error } = await client
+          .from(TABLE_NAME)
+          .update({ status: nextStatus })
+          .eq("id", toggle.dataset.orderId);
+        if (error) throw error;
+        await loadOrders();
+        setMessage(listMessage, "تم تحديث حالة الطلب.", "success");
+      } catch (error) {
+        console.error("Updating order failed:", error);
+        toggle.disabled = false;
+        setMessage(listMessage, "تعذّر تحديث الحالة. تحقق من سياسة UPDATE في RLS.", "error");
+      }
+    });
+  </script>
+</body>
+</html>
