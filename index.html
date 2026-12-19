@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171311">
+  <meta name="description" content="تابع طلبك من AFRO PIZZA">
+  <title>AFRO PIZZA | تتبع طلبك</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #171311;
+      --panel: #211b18;
+      --panel-light: #2a211d;
+      --text: #fff7f1;
+      --muted: #b7a69b;
+      --red: #b82e20;
+      --orange: #f47a24;
+      --border: rgba(255, 247, 241, .11);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 82% 10%, rgba(184, 46, 32, .2), transparent 34rem),
+        var(--bg);
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(100% - 32px, 1040px);
+      margin-inline: auto;
+      padding-block: 28px 56px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    .brand-name {
+      font-size: 1.04rem;
+      font-weight: 900;
+      letter-spacing: .11em;
+    }
+
+    .brand-caption, .eyebrow {
+      color: var(--muted);
+      font-size: .79rem;
+    }
+
+    .cashier-link {
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: .9rem;
+      text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+
+    .cashier-link:hover { border-color: var(--orange); background: rgba(244, 122, 36, .08); }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(290px, .75fr);
+      align-items: center;
+      gap: clamp(32px, 7vw, 88px);
+      padding-block: clamp(56px, 11vw, 116px);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--orange);
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+
+    h1 span { color: var(--orange); }
+
+    .intro {
+      max-width: 480px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    .track-card {
+      padding: clamp(22px, 5vw, 34px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(42, 33, 29, .96), rgba(33, 27, 24, .96));
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .24);
+    }
+
+    .track-card h2 { margin: 0 0 8px; font-size: 1.35rem; }
+    .hint { margin: 0 0 22px; color: var(--muted); font-size: .9rem; }
+
+    label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 700; }
+
+    input {
+      width: 100%;
+      min-height: 50px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      color: var(--text);
+      background: #171311;
+      font: inherit;
+      direction: ltr;
+      text-align: right;
+    }
+
+    input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(244, 122, 36, .14); }
+
+    button {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 12px;
+      color: #22130c;
+      background: linear-gradient(100deg, #f47a24, #ff9a42);
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    button:hover { filter: brightness(1.07); }
+    button:disabled { cursor: wait; opacity: .7; }
+
+    .message {
+      display: none;
+      margin-top: 18px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .message.visible { display: block; }
+    .message.error { border-color: rgba(255, 110, 97, .35); color: #ffb0a7; }
+    .message.success { border-color: rgba(90, 195, 133, .3); color: #c3f2d5; }
+
+    .order-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: var(--orange);
+      font-weight: 900;
+    }
+
+    .order-status::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+
+    .order-status.ready { color: #76d69c; }
+    .order-items { margin: 4px 0 0; white-space: pre-wrap; }
+
+    footer {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .page { width: min(100% - 24px, 560px); padding-top: 18px; }
+      .brand img { width: 48px; height: 48px; }
+      .brand-caption { display: none; }
+      .cashier-link { padding: 9px 12px; font-size: .82rem; }
+      main { grid-template-columns: 1fr; gap: 30px; padding-block: 52px; }
+      h1 { font-size: clamp(2.7rem, 12vw, 4rem); }
+      .intro { font-size: .98rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="./index.html" aria-label="AFRO PIZZA - الصفحة الرئيسية">
+        <img src="./logo.png" alt="شعار AFRO PIZZA" onerror="this.hidden = true">
+        <span>
+          <span class="brand-name">AFRO PIZZA</span><br>
+          <span class="brand-caption">بيتزا بطابع مختلف</span>
+        </span>
+      </a>
+      <a class="cashier-link" href="./cashier.html">لوحة الكاشير <span aria-hidden="true">←</span></a>
+    </header>
+
+    <main>
+      <section>
+        <p class="eyebrow">طازجة من الفرن، جاهزة لمائدتك</p>
+        <h1>طلبك على<br><span>بُعد خطوة.</span></h1>
+        <p class="intro">أدخل رقم طلبك لتعرف حالته وتفاصيله. سنخبرك فور أن تصبح البيتزا جاهزة للاستلام.</p>
+      </section>
+
+      <section class="track-card" aria-labelledby="track-title">
+        <h2 id="track-title">تتبّع طلبك</h2>
+        <p class="hint">اكتب رقم الطلب الموجود على إيصالك.</p>
+        <form id="track-form">
+          <label for="order-number">رقم الطلب</label>
+          <input id="order-number" name="order-number" type="text" inputmode="text" autocomplete="off" placeholder="مثال: 1042" required>
+          <button id="track-button" type="submit">تتبّع الطلب</button>
+        </form>
+        <div id="result" class="message" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>AFRO PIZZA <span aria-hidden="true">·</span> نخبزها بمحبة</footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://vojdbktohvhjfocwxzap.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_eR7wwUjG-RJyvj4J10WqzQ_QtwuMwZA";
+    const TABLE_NAME = "orders";
+
+    const form = document.querySelector("#track-form");
+    const input = document.querySelector("#order-number");
+    const button = document.querySelector("#track-button");
+    const result = document.querySelector("#result");
+
+    function showMessage(message, type = "") {
+      result.className = `message visible ${type}`;
+      result.textContent = message;
+    }
+
+    function isConfigured() {
+      return SUPABASE_URL.startsWith("https://")
+        && !SUPABASE_URL.includes("YOUR_SUPABASE")
+        && SUPABASE_ANON_KEY.length > 20
+        && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+    }
+
+    if (!isConfigured()) {
+      showMessage("يلزم إعداد SUPABASE_URL و SUPABASE_ANON_KEY في أعلى هذا الملف قبل تشغيل تتبّع الطلبات.", "error");
+    } else if (!window.supabase) {
+      showMessage("تعذّر تحميل مكتبة Supabase. تحقق من اتصال الإنترنت ثم أعد المحاولة.", "error");
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const orderNumber = input.value.trim();
+      if (!orderNumber) return;
+      if (!isConfigured() || !window.supabase) {
+        showMessage("إعداد الاتصال بقاعدة البيانات غير مكتمل.", "error");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "جارٍ البحث...";
+      showMessage("جارٍ جلب حالة طلبك...");
+      try {
+        const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { data, error } = await client
+          .from(TABLE_NAME)
+          .select("order_number, items, status")
+          .eq("order_number", orderNumber)
+          .maybeSingle();
+
+        if (error) throw error;
+        if (!data) {
+          showMessage("لم نعثر على طلب بهذا الرقم. تأكد من الرقم وحاول مجدداً.", "error");
+          return;
+        }
+
+        if (data.status !== "preparing" && data.status !== "ready") {
+          showMessage("حالة هذا الطلب غير معروفة. يرجى التواصل مع المطعم.", "error");
+          return;
+        }
+
+        result.className = "message visible success";
+        const status = document.createElement("span");
+        status.className = `order-status${data.status === "ready" ? " ready" : ""}`;
+        status.textContent = data.status === "ready" ? "جاهز للاستلام" : "قيد التحضير";
+        const details = document.createElement("p");
+        details.className = "order-items";
+        details.textContent = `تفاصيل الطلب: ${data.items}`;
+        result.replaceChildren(status, details);
+      } catch (error) {
+        console.error("Order lookup failed:", error);
+        showMessage("تعذّر جلب الطلب. تحقق من إعدادات Supabase وسياسات RLS ثم حاول مجدداً.", "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "تتبّع الطلب";
+      }
+    });
+  </script>
+</body>
+</html>
